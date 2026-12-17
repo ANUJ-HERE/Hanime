@@ -3,45 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0a0a0c">
-  <title>StreamView</title>
+  <meta name="theme-color" content="#000000">
+  <title>Phantom</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="ios-header">
-    <div class="header-inner">
-      <div class="brand">StreamView</div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search titles..." autocomplete="off">
+  <header class="nav-bar">
+    <div class="nav-top">
+      <div class="logo">PHANTOM</div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search..." autocomplete="off">
       </div>
     </div>
-    <nav class="pill-bar" id="categoryBar">
-      <button class="pill active" data-cat="All">All</button>
-      <button class="pill" data-cat="Trending">Trending</button>
-      <button class="pill" data-cat="New">New</button>
-      <button class="pill" data-cat="Popular">Popular</button>
-    </nav>
+    <div class="tabs" id="sourceTabs">
+      <button class="tab active" data-src="hanime">Hanime</button>
+      <button class="tab" data-src="hh">HentaiHaven</button>
+      <button class="tab" data-src="hanimu">Hanimu</button>
+    </div>
   </header>
 
-  <main class="content">
-    <div id="grid" class="media-grid"></div>
-    <div id="emptyState" class="empty-state" style="display:none;">No titles found.</div>
+  <main class="main">
+    <div id="status" class="status">Loading...</div>
+    <div id="grid" class="grid"></div>
+    <div class="pager">
+      <button id="prevBtn" class="pg-btn" disabled>Prev</button>
+      <span id="pageNum" class="pg-num">1</span>
+      <button id="nextBtn" class="pg-btn">Next</button>
+    </div>
   </main>
 
-  <!-- Lightweight Hardware-Accelerated Modal Player -->
-  <div id="playerModal" class="modal" style="display:none;">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-sheet">
-      <div class="modal-bar">
-        <span id="playerTitle" class="modal-title">Title</span>
-        <button id="closeModal" class="close-btn">Done</button>
+  <div id="sheet" class="sheet" style="display:none;">
+    <div id="sheetBg" class="sheet-bg"></div>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div id="sheetTitle" class="sheet-title">Loading...</div>
+        <button id="closeSheet" class="done-btn">Done</button>
       </div>
-      <div class="video-wrap">
-        <video id="videoPlayer" controls playsinline webkit-playsinline preload="metadata"></video>
-      </div>
-      <div class="modal-meta">
-        <span id="playerMeta">HD • 00:00</span>
-      </div>
+      <div id="playerBox" class="player-box"></div>
+      <div id="qualityBar" class="q-bar"></div>
     </div>
   </div>
 
